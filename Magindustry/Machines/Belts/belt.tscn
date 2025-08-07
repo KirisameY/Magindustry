@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://xemv23uos8f1"]
+
+[ext_resource type="ArrayMesh" uid="uid://hbd5ldemmpcu" path="res://assets/machines/belt/belt_straight.obj" id="1_srovd"]
+[ext_resource type="Material" uid="uid://nur6ueshys4u" path="res://assets/machines/belt/belt.material" id="2_lvsml"]
+
+[sub_resource type="GDScript" id="GDScript_srovd"]
+resource_name = "belt"
+script/source = "@tool
+extends MeshInstance3D
+
+const models := [
+	preload(\"res://assets/machines/belt/belt_straight.obj\"),
+	preload(\"res://assets/machines/belt/belt_turn_r.obj\"),
+	preload(\"res://assets/machines/belt/belt_turn_r.obj\"),
+	preload(\"res://assets/machines/belt/belt_head.obj\"),
+	preload(\"res://assets/machines/belt/belt_tail.obj\")
+]
+
+@export
+var State := BeltState.BeltState.Straight:
+	set(value):
+		State = value
+		self.mesh = models[value]
+"
+
+[node name="Belt" type="MeshInstance3D"]
+mesh = ExtResource("1_srovd")
+surface_material_override/0 = ExtResource("2_lvsml")
+script = SubResource("GDScript_srovd")
